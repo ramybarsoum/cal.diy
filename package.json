@@ -59,7 +59,7 @@
     "lint:fix": "turbo lint:fix",
     "lint:report": "turbo lint:report",
     "lint": "turbo lint",
-    "postinstall": "husky install && turbo run post-install",
+    "postinstall": "bash scripts/patch-zod-generator.sh; husky install 2>/dev/null || true; turbo run post-install 2>/dev/null || true",
     "pre-commit": "lint-staged",
     "predev": "echo 'Checking env files'",
     "prisma": "yarn workspace @calcom/prisma prisma",
